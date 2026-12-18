@@ -499,7 +499,7 @@ story.append(P('<b>The demo shift</b> simulates the line minute by minute (bundl
 story.append(P('Run it, deploy it', 'h2'))
 story += bullets([
     '<b>Try it now:</b> serve the app folder with any static server (python3 -m http.server --directory app) and open it in Chrome; Setup → Load demo shift.',
-    '<b>Go live like Cherehani:</b> a public GitHub repo with Pages serving app/ (creating the repo and switching Pages on is a step only you can do).',
+    '<b>Live:</b> https://fanfuraha-ui.github.io/linebalance/ (GitHub Pages; every push to main runs the tests and redeploys).',
     '<b>Backend:</b> create a Supabase project, enable anonymous sign-ins, run 001_schema.sql then seed.sql, put the URL, anon key and join code in app/js/config.js.',
     '<b>Before a real pilot:</b> replace the SAMs with the factory\'s own; have a supervisor review the Swahili; print tickets on 80 g paper and test the camera under the factory\'s lighting.',
 ])
@@ -509,6 +509,23 @@ story += bullets([
     'Managers edit names, skills and SAMs in the Supabase dashboard; there is no admin screen yet.',
     'Hourly figures move in whole bundles; small bundles (10–12) give steadier hourly numbers than 30. Skill ratings are typed in by hand for now.',
 ])
+
+story.append(CondPageBreak(90 * mm))
+story.append(P('Appendix · Software used', 'h1'))
+story.append(table([
+    ['Software', 'Used for', 'Licence / cost'],
+    ['HTML, CSS, JavaScript (ES modules)', 'The whole app; no framework, no build step', 'Open standards, free'],
+    ['Browser features: IndexedDB, Service Worker, Manifest, BarcodeDetector, camera, Web Audio, Vibration, Web Share, Canvas, Print', 'Offline storage, install, scanning, feedback, WhatsApp sharing, PNG and PDF reports', 'Built into Chrome, free'],
+    ['qrcode-generator 1.5.2', 'QR codes on coupons and badges', 'MIT'],
+    ['jsQR 1.4.0', 'Camera QR reading where Chrome\'s reader is missing', 'Apache-2.0'],
+    ['Supabase (Postgres, REST, Auth)', 'Shared database, tablet sign-in, row-level security, views', 'Free tier'],
+    ['PostgreSQL 16', 'Testing schema, seed and security rules', 'Open source'],
+    ['Node.js 22 test runner', 'Unit tests, seed-SQL generator', 'Open source'],
+    ['Playwright 1.66 + Google Chrome 158', 'End-to-end test, offline check, screenshots', 'Apache-2.0 / free'],
+    ['Python 3.13, ReportLab 5.0, Pillow 13', 'This report, the status PDF, icons', 'Open source'],
+    ['Git, GitHub, GitHub Actions, GitHub Pages', 'Code history, auto test and deploy, hosting', 'Free for public repos'],
+    ['Claude Code (Claude Opus 5.5)', 'Design, code, tests and documents', 'Your Claude plan'],
+], [58 * mm, 82 * mm, 34 * mm]))
 
 doc = SimpleDocTemplate(OUT, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=18 * mm,
                         title='LineBalance Lite: MVP design and build', author='LineBalance Lite')
